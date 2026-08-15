@@ -61,42 +61,63 @@
 
     .no-print { display: none !important; }
 
-    /* Remove fixed page containers — let content flow naturally */
+    /* ============================================
+       FLATTEN page wrappers — let browser paginate.
+       The original .page divs are sized for screen
+       (8.5in x 11in) but browser print adds its own
+       margins, so content overflows. Remove all forced
+       page breaks on wrapper divs.
+       ============================================ */
     .page {
       margin: 0;
       padding: 0;
       box-shadow: none;
       width: 100%;
-      min-height: auto;
-      height: auto;
+      min-height: auto !important;
+      height: auto !important;
       overflow: visible;
-      page-break-after: always;
+      page-break-after: auto;
+      page-break-before: auto;
+      page-break-inside: auto;
+      break-inside: auto;
       position: relative;
     }
 
-    .page:last-child {
-      page-break-after: auto;
-    }
-
-    /* Cover: fill exactly one printed page */
+    /* Cover: fills exactly one printed page, then break */
     .cover {
       height: 100vh;
       min-height: 0;
+      page-break-after: always;
+      break-after: page;
     }
 
-    /* Back cover: fill exactly one printed page */
+    /* Back cover: starts on a new page */
     .back-cover {
-      height: 100vh;
       min-height: 0;
+      height: auto;
+      page-break-before: always;
+      break-before: page;
     }
 
-    /* Content pages: auto-height, let browser paginate */
+    /* Content sections just flow naturally */
     .content {
-      padding: 0.5in 0.6in 0.6in;
-      position: relative;
+      padding: 0.4in 0.6in 0.3in;
     }
 
-    /* --- Prevent content blocks from splitting --- */
+    /* Each major section header starts a new page */
+    .page-header {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    /* First .page-header after cover shouldn't double-break */
+    .cover + .page > .content > .page-header:first-child,
+    .page:nth-child(2) > .content > .page-header {
+      break-before: auto;
+      page-break-before: auto;
+    }
+
+    /* --- PREVENT SPLITTING inside content blocks --- */
     .care-card,
     .term-item,
     .step,
@@ -110,13 +131,14 @@
     .intro-box,
     .emergency-banner,
     .part-box,
-    .page-header,
-    .compare-box {
+    .compare-box,
+    .compare-side,
+    .page-footer-row {
       break-inside: avoid;
       page-break-inside: avoid;
     }
 
-    /* Keep grids together */
+    /* Keep grids together when they fit */
     .care-grid,
     .io-grid,
     .parts-grid,
@@ -131,9 +153,13 @@
       page-break-after: avoid;
     }
 
-    /* Footer/page numbers — keep at bottom of their section */
+    /* Footer rows: inline, no absolute positioning */
+    .page-footer-row {
+      margin-top: 0.2in;
+    }
+
     .page-footer, .page-number {
-      margin-top: 0.3in;
+      margin-top: 0.2in;
     }
   }
 
