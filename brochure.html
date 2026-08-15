@@ -53,26 +53,50 @@
   }
 
   @media print {
-    body { background: white; margin: 0; padding: 0; }
+    body {
+      background: white;
+      margin: 0;
+      padding: 0;
+    }
 
+    .no-print { display: none !important; }
+
+    /* Remove fixed page containers — let content flow naturally */
     .page {
       margin: 0;
       padding: 0;
       box-shadow: none;
       width: 100%;
       min-height: auto;
-      page-break-after: always;
-      page-break-inside: avoid;
+      height: auto;
       overflow: visible;
+      page-break-after: always;
+      position: relative;
     }
 
     .page:last-child {
       page-break-after: auto;
     }
 
-    .no-print { display: none !important; }
+    /* Cover: fill exactly one printed page */
+    .cover {
+      height: 100vh;
+      min-height: 0;
+    }
 
-    /* Prevent content blocks from splitting across pages */
+    /* Back cover: fill exactly one printed page */
+    .back-cover {
+      height: 100vh;
+      min-height: 0;
+    }
+
+    /* Content pages: auto-height, let browser paginate */
+    .content {
+      padding: 0.5in 0.6in 0.6in;
+      position: relative;
+    }
+
+    /* --- Prevent content blocks from splitting --- */
     .care-card,
     .term-item,
     .step,
@@ -80,61 +104,36 @@
     .rights-item,
     .example-box,
     .tip-box,
-    .compare-box,
     .io-card,
     .resource-card,
     .glossary,
     .intro-box,
     .emergency-banner,
-    .parts-grid,
-    .page-header {
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
-    /* Keep grids together when possible */
-    .care-grid,
-    .io-grid,
-    .resource-grid,
+    .part-box,
+    .page-header,
     .compare-box {
       break-inside: avoid;
       page-break-inside: avoid;
     }
 
-    /* Keep headings attached to their content */
+    /* Keep grids together */
+    .care-grid,
+    .io-grid,
+    .parts-grid,
+    .resource-grid {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Keep headings with following content */
     h3, h4 {
       break-after: avoid;
       page-break-after: avoid;
     }
 
-    /* Ensure cover fills the page */
-    .cover {
-      min-height: 100vh;
-    }
-
-    /* Ensure back cover fills the page */
-    .back-cover {
-      min-height: 100vh;
-    }
-
-    /* Fix footer/page number positioning in print */
+    /* Footer/page numbers — keep at bottom of their section */
     .page-footer, .page-number {
-      position: relative;
-      bottom: auto;
-      left: auto;
-      right: auto;
-      display: inline-block;
-    }
-
-    .content {
-      padding-bottom: 0.8in;
-      position: relative;
-    }
-
-    .content::after {
-      content: '';
-      display: block;
-      height: 0.4in;
+      margin-top: 0.3in;
     }
   }
 
@@ -222,19 +221,22 @@
     color: var(--blue-dark);
   }
 
+  .page-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.3in;
+    padding-top: 0.1in;
+    border-top: 1px solid var(--gray-200);
+  }
+
   .page-number {
-    position: absolute;
-    bottom: 0.4in;
-    right: 0.7in;
     font-size: 9pt;
     color: var(--gray-600);
     font-weight: 500;
   }
 
   .page-footer {
-    position: absolute;
-    bottom: 0.4in;
-    left: 0.7in;
     font-size: 8pt;
     color: var(--gray-600);
   }
@@ -868,8 +870,7 @@
       </div>
     </div>
 
-    <span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span>
-    <span class="page-number">2</span>
+    <div class="page-footer-row"><span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span><span class="page-number">2</span></div>
   </div>
 </div>
 
@@ -947,8 +948,7 @@
       <strong>💡 Network matters!</strong> Insurance companies contract with specific doctors and hospitals (the "network"). Staying <strong>in-network</strong> is almost always cheaper. Before booking an appointment, check if the provider is in your plan's network.
     </div>
 
-    <span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span>
-    <span class="page-number">3</span>
+    <div class="page-footer-row"><span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span><span class="page-number">3</span></div>
   </div>
 </div>
 
@@ -1033,8 +1033,7 @@
       </div>
     </div>
 
-    <span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span>
-    <span class="page-number">4</span>
+    <div class="page-footer-row"><span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span><span class="page-number">4</span></div>
   </div>
 </div>
 
@@ -1113,8 +1112,7 @@
       <strong>💡 Always bring:</strong> Your insurance card, a photo ID, a list of current medications, and any medical records from your home country (if relevant). If English isn't your first language, you have the right to request an <strong>interpreter</strong> — most hospitals provide this service for free.
     </div>
 
-    <span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span>
-    <span class="page-number">5</span>
+    <div class="page-footer-row"><span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span><span class="page-number">5</span></div>
   </div>
 </div>
 
@@ -1180,8 +1178,7 @@
       <li>Financial assistance (subsidies) available based on income</li>
     </ul>
 
-    <span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span>
-    <span class="page-number">6</span>
+    <div class="page-footer-row"><span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span><span class="page-number">6</span></div>
   </div>
 </div>
 
@@ -1259,8 +1256,7 @@
       <strong>💡 Key takeaway:</strong> The biggest adjustment for most immigrants is that you must <strong>actively manage your insurance</strong> — know your plan, stay in-network, understand your costs, and keep your insurance card with you at all times.
     </div>
 
-    <span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span>
-    <span class="page-number">7</span>
+    <div class="page-footer-row"><span class="page-footer">Navigating the U.S. Healthcare System for Immigrants</span><span class="page-number">7</span></div>
   </div>
 </div>
 
